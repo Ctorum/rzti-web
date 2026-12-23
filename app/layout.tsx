@@ -1,34 +1,20 @@
-import type React from "react";
-import "@/app/globals.css";
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Metadata } from "next";
-
-const inter = Inter({ subsets: ["latin"] });
+import type { Metadata } from "next";
+import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/source-serif-4";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RZTI - Rezende Tecnologia em Serviços",
+  metadataBase: new URL("https://www.rzti.com.br"),
+  title: "RZTI | Consultoria TOTVS RM em São Paulo",
   description:
-    "Consultoria especializada em TI e serviços TOTVS RM, oferecendo soluções tecnológicas personalizadas e suporte técnico para empresas brasileiras. Nossa expertise garante eficiência e qualidade em implementação, manutenção e otimização de sistemas.",
+    "Rezende Tecnologia em Serviços: consultoria TOTVS RM, eSocial TAF/TSS e bancos de dados Oracle e SQL Server.",
+  alternates: { canonical: "/" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="pt-BR">
+      <body>{children}</body>
     </html>
   );
 }
